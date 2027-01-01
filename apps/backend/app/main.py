@@ -143,3 +143,10 @@ def admin_jobs(user=Depends(current_user)):
         rows = conn.execute("SELECT id, user_id, status FROM jobs "
                             "ORDER BY created_at DESC LIMIT 50").fetchall()
     return [{"job_id": str(r[0]), "user_id": r[1], "status": r[2]} for r in rows]
+
+
+@app.get("/api/me")
+def me(user=Depends(current_user)):
+    with psycopg.connect(DB) as conn:
+        row = conn.execute("SELECT balance, reserved FROM users WHERE id=%s", (user["id"],)).fetchone()
+    return {"balance": row[0], "reserved": row[1]}

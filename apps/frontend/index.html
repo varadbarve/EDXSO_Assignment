@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo Video Studio (fictional)</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <h1>Demo Video Studio</h1>
+  <form id="auth">
+    <input id="email" type="email" placeholder="Email" required>
+    <input id="password" type="password" placeholder="Password" required>
+    <button id="login">Log in</button>
+  </form>
+  <section id="studio" hidden>
+    <p>Credits available: <strong id="balance"></strong></p>
+    <button id="generate">Generate Video</button>
+  </section>
+  <p id="status" role="status"></p>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

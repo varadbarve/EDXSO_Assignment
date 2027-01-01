@@ -5,11 +5,11 @@ PASS=$(grep '^SEED_PASSWORD=' .env | cut -d= -f2)
 sql() { docker compose exec -T postgres psql -U postgres -d studio -tA -c "$1"; }
 start() { docker compose up -d --build --wait > /dev/null 2>&1; sleep 5; }
 token() {
-  curl -sf localhost:8000/api/login -H 'Content-Type: application/json' \
+  curl -sf localhost:8080/api/login -H 'Content-Type: application/json' \
     -d "{\"email\":\"probe@example.test\",\"password\":\"$PASS\"}" | cut -d'"' -f4
 }
 send() {
-  curl -sf localhost:8000/api/generate -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: $1" \
+  curl -sf localhost:8080/api/generate -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: $1" \
     -H 'Content-Type: application/json' -d '{"prompt":"demo"}' | cut -d'"' -f4
 }
 await() {
