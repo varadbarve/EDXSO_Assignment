@@ -1,0 +1,15 @@
+Run at 2027-01-01 13:38:28 UTC
+PASS | No token | want 401 | got 401
+PASS | Tampered token | want 401 | got 401
+PASS | Expired token | want 401 | got 401
+PASS | Owner reads own job | want 200 | got 200
+PASS | Other user reads job | want 404 | got 404
+PASS | User calls admin route | want 403 | got 403
+PASS | Injected cost | want 422 | got 422
+PASS | Injected user_id | want 422 | got 422
+PASS | RLS hides other user's job | want 0 | got 0
+PASS | App role cannot drop tables | want denied | got denied
+PASS | No secrets or localhost in bundle | want clean | got clean
+PASS | Request /.env | want 404 | got 404
+PASS | Request /.git/config | want 404 | got 404
+Failed checks: 0
