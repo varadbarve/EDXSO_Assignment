@@ -150,3 +150,8 @@ def me(user=Depends(current_user)):
     with psycopg.connect(DB) as conn:
         row = conn.execute("SELECT balance, reserved FROM users WHERE id=%s", (user["id"],)).fetchone()
     return {"balance": row[0], "reserved": row[1]}
+
+
+from app import observability
+
+observability.install(app, queue, DB)

@@ -1,0 +1,7 @@
+route:
+  receiver: log
+  group_wait: 5s
+receivers:
+  - name: log
+    webhook_configs:
+      - url: http://receiver:9000

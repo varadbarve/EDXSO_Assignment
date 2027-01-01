@@ -32,7 +32,7 @@ services:
       redis: { condition: service_started }
   worker:
     build: ./apps/backend
-    command: ["sh", "-c", "exec rq worker --with-scheduler --url $$REDIS_URL"]
+    command: ["sh", "-c", "exec rq worker --with-scheduler --worker-ttl 60 --url $$REDIS_URL"]
     environment:
       DATABASE_URL: postgresql://worker_rw:${WORKER_DB_PASSWORD}@postgres:5432/studio
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
@@ -66,8 +66,41 @@ services:
     ports: ["127.0.0.1:8080:80"]
     networks: [front]
     depends_on: [api]
+  probe:
+    build: ./infra/probe
+    environment:
+      SEED_PASSWORD: ${SEED_PASSWORD}
+    networks: [front]
+    depends_on: [edge]
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    volumes:
+      - ./infra/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["127.0.0.1:9090:9090"]
+    networks: [front, mon]
+  alertmanager:
+    image: prom/alertmanager:v0.28.0
+    volumes: ["./infra/monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"]
+    ports: ["127.0.0.1:9093:9093"]
+    networks: [mon]
+  receiver:
+    image: python:3.12-slim
+    command: ["python", "-u", "/receiver.py"]
+    volumes: ["./infra/monitoring/receiver.py:/receiver.py:ro"]
+    networks: [mon]
+  grafana:
+    image: grafana/grafana:11.4.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD}
+    volumes:
+      - ./infra/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3000:3000"]
+    networks: [mon]
 volumes:
   pgdata: {}
 networks:
   front: {}
   data: {}
+  mon: {}

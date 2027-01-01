@@ -1,0 +1,28 @@
+groups:
+  - name: edxso
+    rules:
+      - alert: GenerateFunnelBroken
+        expr: probe_generate_success == 0 or absent(probe_generate_success)
+        for: 1m
+        labels: { severity: critical }
+        annotations: { summary: "Generate Video is broken. Roll back the last frontend deploy." }
+      - alert: HighApiErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[2m])) / sum(rate(http_requests_total[2m])) > 0.05
+        for: 2m
+        annotations: { summary: "Over 5% of API requests fail. Check API logs." }
+      - alert: QueueBacklogHigh
+        expr: edxso_queue_depth > 30
+        for: 2m
+        annotations: { summary: "Queue is backing up. Add workers." }
+      - alert: WorkerDown
+        expr: edxso_workers_alive == 0
+        for: 1m
+        annotations: { summary: "No workers. Restart the worker service." }
+      - alert: AuthzFailureSpike
+        expr: increase(edxso_authz_denied_total[5m]) > 10
+        labels: { type: security }
+        annotations: { summary: "Repeated denied requests. Check logs by request ID." }
+      - alert: HighRequestVolume
+        expr: sum(rate(http_requests_total[1m])) > 5
+        labels: { type: security }
+        annotations: { summary: "Abnormal API volume. Check for scraping." }
