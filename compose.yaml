@@ -12,13 +12,25 @@ services:
       - ./infra/db:/docker-entrypoint-initdb.d:ro
     networks: [data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d studio"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d studio"]
       interval: 5s
       retries: 20
   redis:
     image: redis:7
     command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}", "--appendonly", "yes"]
     networks: [data]
+  api:
+    build: ./apps/backend
+    environment:
+      DATABASE_URL: postgresql://app_rw:${APP_DB_PASSWORD}@postgres:5432/studio
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      JWT_SECRET: ${JWT_SECRET}
+      SEED_PASSWORD: ${SEED_PASSWORD}
+    ports: ["127.0.0.1:8000:8000"]
+    networks: [front, data]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
 volumes:
   pgdata: {}
 networks:
