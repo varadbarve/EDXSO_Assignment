@@ -1,0 +1,6 @@
+success (want reserve,capture): reserve,capture
+20 parallel requests, unique jobs (want 1): 1
+waiting about 2 minutes for retries
+failure (want reserve,release): reserve,release
+killed worker (want reserve,release): reserve,release
+Step 5 check finished

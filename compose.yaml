@@ -31,6 +31,33 @@ services:
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_started }
+  worker:
+    build: ./apps/backend
+    command: ["sh", "-c", "exec rq worker --with-scheduler --url $$REDIS_URL"]
+    environment:
+      DATABASE_URL: postgresql://worker_rw:${WORKER_DB_PASSWORD}@postgres:5432/studio
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      SLEEP_MIN: ${SLEEP_MIN:-30}
+      SLEEP_MAX: ${SLEEP_MAX:-90}
+      FAIL_RATE: ${FAIL_RATE:-0}
+    deploy:
+      replicas: ${WORKERS:-5}
+    networks: [data]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+  reconciler:
+    build: ./apps/backend
+    command: ["python", "-m", "app.reconciler"]
+    environment:
+      DATABASE_URL: postgresql://worker_rw:${WORKER_DB_PASSWORD}@postgres:5432/studio
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      RUN_TIMEOUT: ${RUN_TIMEOUT:-300}
+      INTERVAL: ${INTERVAL:-30}
+    networks: [data]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
 volumes:
   pgdata: {}
 networks:
