@@ -1,0 +1,27 @@
+probe-1  | probe status 202
+probe-1  | probe status 202
+probe-1  | probe status 202
+probe-1  | probe status 202
+probe-1  | probe status 202
+probe-1  | probe status 202
+probe-1  | probe status 202
+probe-1  | probe status 202
+probe-1  | probe status 202
+probe-1  | probe failed: Timeout 15000ms exceeded while waiting for event "response"
+probe-1  | probe failed: Timeout 15000ms exceeded while waiting for event "response"
+probe-1  | probe failed: Timeout 15000ms exceeded while waiting for event "response"
+probe-1  | probe failed: Timeout 15000ms exceeded while waiting for event "response"
+probe-1  | probe failed: Timeout 15000ms exceeded while waiting for event "response"
+probe-1  | probe failed: Timeout 15000ms exceeded while waiting for event "response"
+probe-1  | probe failed: Timeout 15000ms exceeded while waiting for event "response"
+probe-1  | probe failed: Timeout 15000ms exceeded while waiting for event "response"
+probe-1  | probe failed: Timeout 15000ms exceeded while waiting for event "response"
+probe-1  | probe failed: Timeout 15000ms exceeded while waiting for event "response"
+probe-1  | probe failed: Timeout 15000ms exceeded while waiting for event "response"
+probe-1  | probe failed: Timeout 15000ms exceeded while waiting for event "response"
+probe-1  | probe failed: Timeout 15000ms exceeded while waiting for event "response"
+probe-1  | probe failed: Timeout 15000ms exceeded while waiting for event "response"
+probe-1  | probe failed: Timeout 15000ms exceeded while waiting for event "response"
+receiver-1  | {"receiver":"log","status":"firing","alerts":[{"status":"firing","labels":{"alertname":"GenerateFunnelBroken","instance":"probe:9100","job":"probe","severity":"critical"},"annotations":{"summary":"Generate Video is broken. Roll back the last frontend deploy."},"startsAt":"2027-01-01T13:00:08.212Z","endsAt":"0001-01-01T00:00:00Z","generatorURL":"http://502c211475f1:9090/graph?g0.expr=probe_generate_success+%3D%3D+0+or+absent%28probe_generate_success%29\u0026g0.tab=1","fingerprint":"f86d2db32cbe6f2c"}],"groupLabels":{},"commonLabels":{"alertname":"GenerateFunnelBroken","instance":"probe:9100","job":"probe","severity":"critical"},"commonAnnotations":{"summary":"Generate Video is broken. Roll back the last frontend deploy."},"externalURL":"http://436a5aa9be99:9093","version":"4","groupKey":"{}:{}","truncatedAlerts":0}
+receiver-1  | 
+receiver-1  | 172.20.0.2 - - [01/Jan/2027 13:00:13] "POST / HTTP/1.1" 200 -
