@@ -1,0 +1,4 @@
+Run at 2027-01-01 13:42:26 UTC, 500 requests, 20 parallel
+Seconds: 0.33286
+HTTP 200: 23
+HTTP 429: 477
