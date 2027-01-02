@@ -7,6 +7,8 @@ ARG VITE_API_URL
 ENV VITE_API_URL=$VITE_API_URL
 RUN npm run build
 
-FROM nginx:1.28-alpine
-RUN apk upgrade --no-cache
+FROM alpine:3.23
+RUN apk upgrade --no-cache && apk add --no-cache nginx \
+  && ln -sf /dev/stdout /var/log/nginx/access.log && ln -sf /dev/stderr /var/log/nginx/error.log
 COPY --from=build /web/dist /usr/share/nginx/html
+CMD ["nginx", "-g", "daemon off;"]
