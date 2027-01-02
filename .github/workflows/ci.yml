@@ -1,0 +1,43 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pip-audit && pip-audit -r apps/backend/requirements.txt
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm audit --audit-level=high
+        working-directory: apps/frontend
+  test-and-scan:
+    runs-on: ubuntu-latest
+    env: { SLEEP_MIN: "1", SLEEP_MAX: "1", WORKERS: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/gen-env.sh
+      - run: docker compose up -d --build --wait postgres redis api worker reconciler edge
+      - run: docker compose exec -T api python -m app.seed | docker compose exec -T postgres psql -q -v ON_ERROR_STOP=1 -U postgres -d studio
+      - run: sleep 10 && bash security/tests/security-test.sh
+      - name: Scan images
+        run: |
+          for image in edxso-api edxso-edge; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.69.3 \
+              image --exit-code 1 --ignore-unfixed --severity HIGH,CRITICAL "$image"
+          done

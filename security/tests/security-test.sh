@@ -49,3 +49,4 @@ check "No secrets or localhost in bundle" clean "$(docker compose exec -T edge g
 check "Request /.env" 404 "$(code $URL/.env)"
 check "Request /.git/config" 404 "$(code $URL/.git/config)"
 echo "Failed checks: $FAILED"
+exit $((FAILED > 0))
