@@ -1,0 +1,25 @@
+Run: 3-ten-workers, workers: 10, UTC: 2027-01-02 03:41:57
+Host: Linux 6.18.54.1-microsoft-standard-WSL2, CPUs: 12, RAM: 7.3Gi, Docker: 29.10.2
+    generate_ms.............................................................: avg=350.88ms min=223.57ms med=366.62ms max=374.14ms p(90)=372.43ms p(95)=373.77ms
+    jobs_accepted...........................................................: 50    133.133439/s
+    http_req_failed.........................................................: 0.00% 0 out of 50
+Queue samples (seconds, queued, running):
+0, 41, 9
+31, 40, 10
+61, 33, 10
+91, 28, 10
+121, 23, 10
+151, 20, 10
+181, 13, 10
+212, 11, 10
+242, 3, 10
+272, 0, 6
+302, 0, 1
+332, 0, 0
+Container usage:
+edxso-edge-1 cpu=0.00% mem=10.72MiB / 7.319GiB
+edxso-api-1 cpu=0.08% mem=57.2MiB / 7.319GiB
+edxso-postgres-1 cpu=1.00% mem=35.3MiB / 7.319GiB
+edxso-redis-1 cpu=0.15% mem=9.121MiB / 7.319GiB
+succeeded | failed | drain seconds | jobs per minute | max queue wait seconds
+50|0|323|9.3|252
