@@ -27,7 +27,7 @@ flowchart LR
 | Risk | Likelihood | Impact | Rating |
 |---|---|---|---|
 | Slow or distributed scraping | High | Medium | High |
-| Injection in the API could change balances or roles | Low | High | Medium |
+| Injection in the API could read user rows or change reserved credits | Low | High | Medium |
 | No TLS or public edge protection | Certain if published as is | High | Must fix before publishing |
 | Stolen token used for up to 30 minutes | Low | Medium | Low |
 
